@@ -15,7 +15,7 @@ export const NetworkPage: FC = () => {
 
       <Section header="Referral Link">
         <Cell subtitle="Share your link to earn rewards">
-          {`https://t.me/your_bot?start=${user?.id}`}
+          {`https://t.me/your_bot?startapp=${user?.id}`}
         </Cell>
       </Section>
 

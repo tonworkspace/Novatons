@@ -1,8 +1,8 @@
 import { useTonConnectUI } from '@tonconnect/ui-react';
 import { toUserFriendlyAddress } from '@tonconnect/sdk';
 import { FC, useState, useEffect, useRef } from 'react';
-import { FaCoins, FaWallet, FaUserPlus } from 'react-icons/fa';
-import { BiNetworkChart } from 'react-icons/bi';
+import { FaUserPlus } from 'react-icons/fa';
+// import { BiNetworkChart } from 'react-icons/bi';
 import { AiOutlineHome } from 'react-icons/ai';
 import { TonConnectButton, } from '@tonconnect/ui-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -23,81 +23,83 @@ import { GiParachute } from 'react-icons/gi';
 import { nova, toncoin } from '@/images';
 import { NFTMinter } from '@/components/NFTMinter';
 // import AdminWithdrawalPanel from '@/components/AdminWithdrawalPanel';
+import ArcadeMiningUI from '@/components/ArcadeMiningUI';
+import WithdrawModal from '@/components/WithdrawModal';
 
 // Add this at the top of your file with other constants
 
-interface StatsCardProps {
-  title: string;
-  value: string | number;
-  subValue: React.ReactNode; // Changed from string to ReactNode
-  icon: JSX.Element;
-  bgColor: string;
-  className?: string;
-}
+// interface StatsCardProps {
+//   title: string;
+//   value: string | number;
+//   subValue: React.ReactNode; // Changed from string to ReactNode
+//   icon: JSX.Element;
+//   bgColor: string;
+//   className?: string;
+// }
 
-const StatsCard: FC<StatsCardProps> = ({ title, value, subValue, icon, bgColor, className }) => (
-  <div className={`group relative overflow-hidden ${className}`}>
-  {/* Background with animated gradient */}
-  <div className={`absolute inset-0 bg-gradient-to-br opacity-20 ${bgColor} animate-gradient-slow`} />
+// const StatsCard: FC<StatsCardProps> = ({ title, value, subValue, icon, bgColor, className }) => (
+//   <div className={`group relative overflow-hidden ${className}`}>
+//   {/* Background with animated gradient */}
+//   <div className={`absolute inset-0 bg-gradient-to-br opacity-20 ${bgColor} animate-gradient-slow`} />
   
-  {/* Animated border effect */}
-  <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 
-    opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-shimmer" />
+//   {/* Animated border effect */}
+//   <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 
+//     opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-shimmer" />
   
-  {/* Main content container */}
-  <div className="relative p-4 rounded-xl border border-white/10 backdrop-blur-sm 
-    bg-black/30 hover:bg-black/40 transition-all duration-300">
-    {/* Corner accents */}
-    <div className="absolute -top-px -left-px w-8 h-8">
-      <div className="absolute top-0 left-0 w-[1px] h-4 bg-gradient-to-b from-white/60 to-transparent" />
-      <div className="absolute top-0 left-0 h-[1px] w-4 bg-gradient-to-r from-white/60 to-transparent" />
-    </div>
-    <div className="absolute -top-px -right-px w-8 h-8">
-      <div className="absolute top-0 right-0 w-[1px] h-4 bg-gradient-to-b from-white/60 to-transparent" />
-      <div className="absolute top-0 right-0 h-[1px] w-4 bg-gradient-to-l from-white/60 to-transparent" />
-    </div>
-    <div className="absolute -bottom-px -left-px w-8 h-8">
-      <div className="absolute bottom-0 left-0 w-[1px] h-4 bg-gradient-to-t from-white/60 to-transparent" />
-      <div className="absolute bottom-0 left-0 h-[1px] w-4 bg-gradient-to-r from-white/60 to-transparent" />
-    </div>
-    <div className="absolute -bottom-px -right-px w-8 h-8">
-      <div className="absolute bottom-0 right-0 w-[1px] h-4 bg-gradient-to-t from-white/60 to-transparent" />
-      <div className="absolute bottom-0 right-0 h-[1px] w-4 bg-gradient-to-l from-white/60 to-transparent" />
-    </div>
+//   {/* Main content container */}
+//   <div className="relative p-4 rounded-xl border border-white/10 backdrop-blur-sm 
+//     bg-black/30 hover:bg-black/40 transition-all duration-300">
+//     {/* Corner accents */}
+//     <div className="absolute -top-px -left-px w-8 h-8">
+//       <div className="absolute top-0 left-0 w-[1px] h-4 bg-gradient-to-b from-white/60 to-transparent" />
+//       <div className="absolute top-0 left-0 h-[1px] w-4 bg-gradient-to-r from-white/60 to-transparent" />
+//     </div>
+//     <div className="absolute -top-px -right-px w-8 h-8">
+//       <div className="absolute top-0 right-0 w-[1px] h-4 bg-gradient-to-b from-white/60 to-transparent" />
+//       <div className="absolute top-0 right-0 h-[1px] w-4 bg-gradient-to-l from-white/60 to-transparent" />
+//     </div>
+//     <div className="absolute -bottom-px -left-px w-8 h-8">
+//       <div className="absolute bottom-0 left-0 w-[1px] h-4 bg-gradient-to-t from-white/60 to-transparent" />
+//       <div className="absolute bottom-0 left-0 h-[1px] w-4 bg-gradient-to-r from-white/60 to-transparent" />
+//     </div>
+//     <div className="absolute -bottom-px -right-px w-8 h-8">
+//       <div className="absolute bottom-0 right-0 w-[1px] h-4 bg-gradient-to-t from-white/60 to-transparent" />
+//       <div className="absolute bottom-0 right-0 h-[1px] w-4 bg-gradient-to-l from-white/60 to-transparent" />
+//     </div>
 
-    {/* Content */}
-    <div className="space-y-3">
-      {/* Header with icon */}
-      <div className="flex items-center gap-2">
-        <div className={`w-8 h-8 rounded-lg ${bgColor} flex items-center justify-center
-          group-hover:scale-110 transition-transform duration-300`}>
-          {icon}
-        </div>
-        <span className="text-sm font-medium text-white/80">{title}</span>
-      </div>
+//     {/* Content */}
+//     <div className="space-y-3">
+//       {/* Header with icon */}
+//       <div className="flex items-center gap-2">
+//         <div className={`w-8 h-8 rounded-lg ${bgColor} flex items-center justify-center
+//           group-hover:scale-110 transition-transform duration-300`}>
+//           {icon}
+//         </div>
+//         <span className="text-sm font-medium text-white/80">{title}</span>
+//       </div>
 
-      {/* Value with animation */}
-      <div className="space-y-1">
-        <div className="text-xl font-bold text-white tracking-tight group-hover:scale-105 
-          transition-transform duration-300 origin-left">
-          {value}
-        </div>
-        {subValue && (
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-white/50">{subValue}</span>
-            <div className="flex-grow h-[1px] bg-gradient-to-r from-white/10 to-transparent 
-              transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-          </div>
-        )}
-      </div>
-    </div>
+//       {/* Value with animation */}
+//       <div className="space-y-1">
+//         <div className="text-xl font-bold text-white tracking-tight group-hover:scale-105 
+//           transition-transform duration-300 origin-left">
+//           {value}
+//         </div>
+//         {subValue && (
+//           <div className="flex items-center gap-2">
+//             <span className="text-sm text-white/50">{subValue}</span>
+//             <div className="flex-grow h-[1px] bg-gradient-to-r from-white/10 to-transparent 
+//               transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+//           </div>
+//         )}
+//       </div>
+//     </div>
 
-    {/* Hover effect overlay */}
-    <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-transparent 
-      opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-  </div>
-</div>
-);
+//     {/* Hover effect overlay */}
+//     <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-transparent 
+//       opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+//   </div>
+// </div>
+// );
 
 // // Update the renderROIStats function
 // const renderROIStats = (currentROI: number) => {
@@ -377,9 +379,10 @@ export const IndexPage: FC = () => {
 
   const [currentTab, setCurrentTab] = useState('home');
   const [showDepositModal, setShowDepositModal] = useState(false);
+  const [showWithdrawalModal, setShowWithdrawalModal] = useState(false);
   const { user, isLoading, error, updateUserData } = useAuth();
   // const userAddress = useTonAddress();
-  const [userFriendlyAddress, setUserFriendlyAddress] = useState<string | null>(null);
+  const [, setUserFriendlyAddress] = useState<string | null>(null);
   const [tonConnectUI] = useTonConnectUI();
   // const isWalletConnected = tonConnectUI.connected;
   const [hasStaked, setHasStaked] = useState(() => {
@@ -408,7 +411,7 @@ export const IndexPage: FC = () => {
     }
   }, [tonConnectUI]);
 
-  const [activeCard, setActiveCard] = useState<CardType>('stats');
+  const [activeCard] = useState<CardType>('stats');
   const [currentROI, ] = useState<number>(0.01); // 1% daily default
   const [tonPrice, setTonPrice] = useState(0);
   const [tonPriceChange, setTonPriceChange] = useState(0);
@@ -1296,37 +1299,37 @@ const handleDeposit = async (amount: number) => {
 };
 
 
-  // Add this function to format earnings display
-  const formatEarnings = (amount: number): string => {
-    if (amount >= 1) {
-      return amount.toFixed(7);
-    } else {
-      return amount.toFixed(7);
-    }
-  };
+  // // Add this function to format earnings display
+  // const formatEarnings = (amount: number): string => {
+  //   if (amount >= 1) {
+  //     return amount.toFixed(7);
+  //   } else {
+  //     return amount.toFixed(7);
+  //   }
+  // };
 
-  // Update the earnings display in your JSX
-  const renderEarningsSection = () => (
-    <div className="flex items-center gap-2">
-      {user?.balance && user.balance > 0 ? (
-        <>
-          <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-xs text-blue-500">
-              +{formatEarnings(earningState.baseEarningRate)} TON/sec
-            </span>
-          </div>
-          <span className="text-xs text-white/40">
-            ({(earningState.baseEarningRate * 86400).toFixed(6)} TON/day)
-          </span>
-        </>
-      ) : (
-        <span className="text-xs text-white/40">
-          Deposit TON to start earning
-        </span>
-      )}
-    </div>
-  );
+  // // Update the earnings display in your JSX
+  // const renderEarningsSection = () => (
+  //   <div className="flex items-center gap-2">
+  //     {user?.balance && user.balance > 0 ? (
+  //       <>
+  //         <div className="flex items-center gap-1.5">
+  //           <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+  //           <span className="text-xs text-blue-500">
+  //             +{formatEarnings(earningState.baseEarningRate)} TON/sec
+  //           </span>
+  //         </div>
+  //         <span className="text-xs text-white/40">
+  //           ({(earningState.baseEarningRate * 86400).toFixed(6)} TON/day)
+  //         </span>
+  //       </>
+  //     ) : (
+  //       <span className="text-xs text-white/40">
+  //         Deposit TON to start earning
+  //       </span>
+  //     )}
+  //   </div>
+  // );
 
   // Add effect to fetch and subscribe to activities
   useEffect(() => {
@@ -1351,8 +1354,8 @@ const handleDeposit = async (amount: number) => {
       }
     };
 
-    // Only fetch if activities tab is active
-    if (activeCard === 'activity') {
+    // Fetch when activity card is active or when on home (embedded activity list)
+    if (activeCard === 'activity' || currentTab === 'home') {
       fetchActivities();
 
       // Set up real-time subscription
@@ -1364,7 +1367,7 @@ const handleDeposit = async (amount: number) => {
             event: '*',
             schema: 'public',
             table: 'activities',
-            filter: `user_id=eq.${user?.id}`
+          filter: `user_id=eq.${user?.id}`
           },
           (payload) => {
             // Handle different types of changes
@@ -1390,127 +1393,127 @@ const handleDeposit = async (amount: number) => {
           supabase.removeChannel(subscription);
         };
       }
-    }, [user?.id, activeCard]);
+    }, [user?.id, activeCard, currentTab]);
 
-  // Helper function to format date
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    }).format(date);
-  };
+  // // Helper function to format date
+  // const formatDate = (dateString: string) => {
+  //   const date = new Date(dateString);
+  //   return new Intl.DateTimeFormat('en-US', {
+  //     month: 'short',
+  //     day: 'numeric',
+  //     hour: '2-digit',
+  //     minute: '2-digit'
+  //   }).format(date);
+  // };
 
-   // Update the activity card content
- const renderActivityCard = () => (
-  <div className="relative">
-    {/* Header */}
-    <div className="flex items-center justify-between mb-4">
-      <div className="flex items-center gap-2">
-        <div className="w-8 h-8 relative">
-          <div className="absolute inset-0 bg-blue-500/20 rounded-lg rotate-45 animate-pulse" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-        </div>
-        <div className="pixel-corners bg-[#2a2f4c] px-3 py-1">
-          <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Recent Activity</span>
-        </div>
-      </div>
-    </div>
+//    // Update the activity card content
+//  const renderActivityCard = () => (
+//   <div className="relative">
+//     {/* Header */}
+//     <div className="flex items-center justify-between mb-4">
+//       <div className="flex items-center gap-2">
+//         <div className="w-8 h-8 relative">
+//           <div className="absolute inset-0 bg-blue-500/20 rounded-lg rotate-45 animate-pulse" />
+//           <div className="absolute inset-0 flex items-center justify-center">
+//             <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+//               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+//             </svg>
+//           </div>
+//         </div>
+//         <div className="pixel-corners bg-[#2a2f4c] px-3 py-1">
+//           <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Recent Activity</span>
+//         </div>
+//       </div>
+//     </div>
 
-    {/* Activity List */}
-    <div className="space-y-3">
-      {isLoadingActivities ? (
-        <div className="flex items-center justify-center py-8">
-          <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-blue-500"></div>
-        </div>
-      ) : activities.length > 0 ? (
-        activities.map((activity) => (
-          <div key={activity.id} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
-            <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
-              {getActivityIcon(activity.type)}
-            </div>
-            <div className="flex-1">
-              <div className="text-sm text-white">{getActivityDescription(activity)}</div>
-              <div className="text-xs text-white/40">{formatDate(activity.created_at)}</div>
-            </div>
-            <div className="text-right">
-  <div className={`text-sm font-medium ${
-    activity.type === 'nova_reward' 
-      ? 'text-purple-400' 
-      : 'text-white'
-  }`}>
-    {activity.amount.toFixed(9)} {activity.type === 'nova_reward' ? 'NOVA' : 'TON'}
-  </div>
-  <div className="text-xs text-white/40">{activity.status}</div>
-</div>
-          </div>
-        ))
-      ) : (
-        <div className="text-center py-8 text-white/40">
-          No recent activity
-        </div>
-      )}
-    </div>
-  </div>
-);
+//     {/* Activity List */}
+//     <div className="space-y-3">
+//       {isLoadingActivities ? (
+//         <div className="flex items-center justify-center py-8">
+//           <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-blue-500"></div>
+//         </div>
+//       ) : activities.length > 0 ? (
+//         activities.map((activity) => (
+//           <div key={activity.id} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+//             <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
+//               {getActivityIcon(activity.type)}
+//             </div>
+//             <div className="flex-1">
+//               <div className="text-sm text-white">{getActivityDescription(activity)}</div>
+//               <div className="text-xs text-white/40">{formatDate(activity.created_at)}</div>
+//             </div>
+//             <div className="text-right">
+//   <div className={`text-sm font-medium ${
+//     activity.type === 'nova_reward' 
+//       ? 'text-purple-400' 
+//       : 'text-white'
+//   }`}>
+//     {activity.amount.toFixed(9)} {activity.type === 'nova_reward' ? 'NOVA' : 'TON'}
+//   </div>
+//   <div className="text-xs text-white/40">{activity.status}</div>
+// </div>
+//           </div>
+//         ))
+//       ) : (
+//         <div className="text-center py-8 text-white/40">
+//           No recent activity
+//         </div>
+//       )}
+//     </div>
+//   </div>
+// );
 
-  // Activity card content
-  const getActivityIcon = (type: Activity['type']) => {
-    switch (type) {
-      case 'deposit':
-        return <FaCoins className="w-4 h-4 text-blue-400" />;
-      case 'withdrawal':
-        return <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>;
-      case 'stake':
-        return <BiNetworkChart className="w-4 h-4 text-purple-400" />;
-      case 'redeposit':
-        return <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>;
-      case 'nova_reward':
-        return <svg className="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>;
-      case 'nova_income':
-        return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      case 'offline_reward':
-        return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      case 'earnings_update':
-        return <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-        </svg>;
-      case 'claim':
-        return <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      case 'transfer':
-        return <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      case 'reward':
-        return <svg className="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      case 'bonus':
-        return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>;
-      default:
-        return null;
-    }
-  };
+  // // Activity card content
+  // const getActivityIcon = (type: Activity['type']) => {
+  //   switch (type) {
+  //     case 'deposit':
+  //       return <FaCoins className="w-4 h-4 text-blue-400" />;
+  //     case 'withdrawal':
+  //       return <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+  //       </svg>;
+  //     case 'stake':
+  //       return <BiNetworkChart className="w-4 h-4 text-purple-400" />;
+  //     case 'redeposit':
+  //       return <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+  //       </svg>;
+  //     case 'nova_reward':
+  //       return <svg className="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  //       </svg>;
+  //     case 'nova_income':
+  //       return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     case 'offline_reward':
+  //       return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     case 'earnings_update':
+  //       return <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+  //       </svg>;
+  //     case 'claim':
+  //       return <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     case 'transfer':
+  //       return <svg className="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     case 'reward':
+  //       return <svg className="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     case 'bonus':
+  //       return <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  //         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  //       </svg>;
+  //     default:
+  //       return null;
+  //   }
+  // };
 
   // Add useEffect to fetch price
   useEffect(() => {
@@ -2359,518 +2362,36 @@ const handleDeposit = async (amount: number) => {
       {/* Main Content Area */}
       <div className="flex-1">
         {currentTab === 'home' && (
-          <div className="space-y-4 px-2 pb-2 overflow-y-auto">
+          <div className="space-y-2 px-2 pb-2 overflow-y-auto">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/30 blur-3xl" />
 
            {/* <DailyUpdateCard earningState={earningState} /> */}
 
 
-             {/* Stake Card */}
-             <div className="relative shadow-xl overflow-visible transform hover:scale-[1.01] transition-all duration-300">
-              <div className="relative p-4 rounded-xl bg-gradient-to-br from-[#0A0A0F]/95 to-[#1A1B1E]/95 border border-green-500/20 backdrop-blur-xl">
-                {/* Animated Background Effects */}
-                <div className="absolute inset-0 bg-grid-white/[0.02] bg-[length:20px_20px] animate-grid-flow opacity-50" />
-                <div className="absolute inset-0 bg-gradient-to-t from-green-500/5 to-transparent" />
-                
-                {/* Animated Corner Decorations */}
-                <div className="absolute -top-px -left-px w-16 h-16">
-                  <div className="absolute top-0 left-0 w-[2px] h-8 bg-gradient-to-b from-green-400/60 to-transparent" />
-                  <div className="absolute top-0 left-0 h-[2px] w-8 bg-gradient-to-r from-green-400/60 to-transparent" />
-                </div>
-                <div className="absolute -top-px -right-px w-16 h-16">
-                  <div className="absolute top-0 right-0 w-[2px] h-8 bg-gradient-to-b from-green-400/60 to-transparent" />
-                  <div className="absolute top-0 right-0 h-[2px] w-8 bg-gradient-to-l from-green-400/60 to-transparent" />
-                </div>
-                <div className="absolute -bottom-px -left-px w-16 h-16">
-                  <div className="absolute bottom-0 left-0 w-[2px] h-8 bg-gradient-to-t from-green-400/60 to-transparent" />
-                  <div className="absolute bottom-0 left-0 h-[2px] w-8 bg-gradient-to-r from-green-400/60 to-transparent" />
-                </div>
-                <div className="absolute -bottom-px -right-px w-16 h-16">
-                  <div className="absolute bottom-0 right-0 w-[2px] h-8 bg-gradient-to-t from-green-400/60 to-transparent" />
-                  <div className="absolute bottom-0 right-0 h-[2px] w-8 bg-gradient-to-l from-green-400/60 to-transparent" />
-                </div>
-
-                <div className="relative z-10">
-                  {/* Header */}
-                  <div className="flex justify-between items-center mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                        <FaCoins className="w-5 h-5 text-green-400" />
-                      </div>
-                      <span className="text-lg font-semibold text-white">My Stake</span>
-                    </div>
-                    {user?.balance && user.balance > 0 ? (
-                      <button
-                        onClick={() => setShowDepositModal(true)}
-                        className="group flex items-center gap-2 px-4 py-2 bg-green-500/10 rounded-xl 
-                          border border-green-500/20 hover:bg-green-500/20 hover:border-green-500/30 
-                          transition-all duration-300"
-                      >
-                        <div className="w-1.5 h-1.5 rounded-full bg-green-400 group-hover:animate-ping" />
-                        <span className="text-sm font-medium text-green-400">Top Up</span>
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => setShowDepositModal(true)}
-                        className="group flex items-center gap-2 px-4 py-2 bg-blue-500/10 rounded-xl 
-                          border border-blue-500/20 hover:bg-blue-500/20 hover:border-blue-500/30 
-                          transition-all duration-300"
-                      >
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:animate-ping" />
-                        <span className="text-sm font-medium text-blue-400">Stake Now</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Balance Display */}
-                  <div className="space-y-2 mb-6">
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-4xl font-bold text-white tracking-tight">
-                        {user?.balance?.toFixed(2) || '0.00'}
-                        <span className="text-lg font-medium text-white/60 ml-2">TON</span>
-                      </span>
-                      <div className="pixel-corners bg-white/5 px-3 py-1">
-                        <span className="text-sm text-white/40">≈ ${((user?.balance ?? 0) * tonPrice).toFixed(2)}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stake Progress */}
-                  {user?.balance && user.balance > 0 ? (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between text-sm">
-                        <ReStakeCountdown depositDate={new Date(user.last_deposit_date || Date.now())} />
-                      </div>
-                      
-                      {/* Enhanced Progress Bar */}
-                      <div className="relative h-3 bg-black/20 rounded-lg overflow-hidden">
-                        <div className="absolute inset-0 bg-grid-white/[0.02] bg-[length:8px_8px]" />
-                        <div 
-                          className="h-full bg-gradient-to-r from-green-500 to-green-400 rounded-lg transition-all duration-1000
-                            relative overflow-hidden group-hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]"
-                          style={{ width: `${calculateStakingProgress(user?.last_deposit_date || new Date())}%` }}
-                        >
-                          <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 
-                            animate-shimmer -translate-x-full"/>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="text-sm text-white/40 flex items-center gap-2 mt-4">
-                      <svg className="w-5 h-5 text-blue-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                      Start staking to begin your journey
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Earnings Card */}
-            <div className="relative shadow-xl overflow-visible transform hover:scale-[1.01] transition-all duration-300">
-              <div className="relative p-6 rounded-xl bg-gradient-to-br from-[#0A0A0F]/95 to-[#1A1B1E]/95 border border-blue-500/20 backdrop-blur-xl">
-                {/* Animated Background Effects */}
-                <div className="absolute inset-0 bg-grid-white/[0.02] bg-[length:20px_20px] animate-grid-flow opacity-50" />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-500/5 to-transparent" />
-                
-                {/* Animated Corner Decorations - Blue variant */}
-                <div className="absolute -top-px -left-px w-16 h-16">
-                  <div className="absolute top-0 left-0 w-[2px] h-8 bg-gradient-to-b from-blue-400/60 to-transparent" />
-                  <div className="absolute top-0 left-0 h-[2px] w-8 bg-gradient-to-r from-blue-400/60 to-transparent" />
-                </div>
-                <div className="absolute -top-px -right-px w-16 h-16">
-                  <div className="absolute top-0 right-0 w-[2px] h-8 bg-gradient-to-b from-blue-400/60 to-transparent" />
-                  <div className="absolute top-0 right-0 h-[2px] w-8 bg-gradient-to-l from-blue-400/60 to-transparent" />
-                </div>
-                <div className="absolute -bottom-px -left-px w-16 h-16">
-                  <div className="absolute bottom-0 left-0 w-[2px] h-8 bg-gradient-to-t from-blue-400/60 to-transparent" />
-                  <div className="absolute bottom-0 left-0 h-[2px] w-8 bg-gradient-to-r from-blue-400/60 to-transparent" />
-                </div>
-                <div className="absolute -bottom-px -right-px w-16 h-16">
-                  <div className="absolute bottom-0 right-0 w-[2px] h-8 bg-gradient-to-t from-blue-400/60 to-transparent" />
-                  <div className="absolute bottom-0 right-0 h-[2px] w-8 bg-gradient-to-l from-blue-400/60 to-transparent" />
-                </div>
-
-                <div className="relative z-10">
-                  {/* Header */}
-                  <div className="flex justify-between items-center mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
-                        {/* <BsCoin className="w-5 h-5 text-blue-400" /> */}
-                        <img src={toncoin } className="w-5 h-5 text-blue-400" />
-                      </div>
-                      <span className="text-lg font-semibold text-white">TON Earnings</span>
-                    </div>
-                    <button
-                      onClick={handleClaimEarnings}
-                      disabled={isClaimingEarnings || earningState.currentEarnings <= 0 || claimCooldown > 0}
-                      className={`group flex items-center gap-2 px-4 py-2 bg-blue-500/10 rounded-xl 
-                        border border-blue-500/20 hover:bg-blue-500/20 hover:border-blue-500/30 
-                        transition-all duration-300 ${(isClaimingEarnings || earningState.currentEarnings <= 0 || claimCooldown > 0) ? 'opacity-50 cursor-not-allowed' : ''}`}
-                    >
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:animate-ping" />
-                      <span className="text-sm font-medium text-blue-400">
-                        {isClaimingEarnings ? 'Claiming...' : 
-                         claimCooldown > 0 ? `Cooldown (${formatCooldownTime(claimCooldown)})` : 
-                         'Claim Rewards'}
-                      </span>
-                    </button>
-                  </div>
-
-                  {/* Earnings Display */}
-                  <div className="space-y-2 mb-6">
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-4xl font-bold text-white tracking-tight">
-                        {formatEarnings(earningState.currentEarnings)}
-                        <span className="text-lg font-medium text-white/60 ml-2">TON</span>
-                      </span>
-                      <div className="pixel-corners bg-white/5 px-3 py-1">
-                        <span className="text-sm text-white/40">≈ ${(earningState.currentEarnings * tonPrice).toFixed(2)}</span>
-                      </div>
-                    </div>
-                    {renderEarningsSection()}
-                  </div>
-
-                  {/* Additional Stats */}
-                  {user?.balance && user.balance > 0 ? (
-                    <div className="grid grid-cols-2 gap-4 mt-6">
-                      <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/20">
-                        <div className="text-sm text-white/60 mb-1">Expected Reward</div>
-                        <div className="text-lg font-semibold text-blue-400">
-                        {Number(calculatePotentialEarnings(user.balance ?? 0)).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} TON                        </div>
-                      </div>
-                      <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20">
-                        <div className="text-sm text-white/60 mb-1">Nova Balance</div>
-                        <div className="text-lg font-semibold text-purple-400">
-                          {Number(user.total_sbt ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} NOVA
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="text-center text-white/40 text-sm mt-4">
-                      Start staking to see your earnings progress!
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            <ArcadeMiningUI
+              balanceTon={user?.balance ?? 0}
+              tonPrice={tonPrice}
+              currentEarningsTon={earningState.currentEarnings}
+              isClaiming={isClaimingEarnings}
+              claimCooldown={claimCooldown}
+              cooldownText={`Cooldown (${formatCooldownTime(claimCooldown)})`}
+              onClaim={handleClaimEarnings}
+              onOpenDeposit={() => setShowDepositModal(true)}
+              onOpenWithdraw={() => setShowWithdrawalModal(true)}
+              airdropBalanceNova={Number(user?.total_sbt ?? 0)}
+              potentialEarningsTon={Number(calculatePotentialEarnings(user?.balance ?? 0))}
+              totalWithdrawnTon={Number(user?.total_withdrawn ?? 0)}
+              activities={activities}
+              isLoadingActivities={isLoadingActivities}
+            />
 
             {/* Card Navigation */}
-            <div className="flex items-center gap-2 px-1">
-              {/* Stats Button */}
-              <button
-                onClick={() => setActiveCard('stats')}
-                className={`group relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium 
-                  transition-all duration-300 overflow-hidden
-                  ${activeCard === 'stats'
-                    ? 'bg-gradient-to-r from-blue-500/20 to-blue-600/20 text-blue-400 shadow-lg shadow-blue-500/20'
-                    : 'bg-white/5 text-white/40 hover:text-white/80 hover:bg-white/10'
-                  }`}
-              >
-                {/* Background Effects */}
-                <div className={`absolute inset-0 bg-grid-white/[0.02] bg-[length:8px_8px] 
-                  transition-opacity duration-300
-                  ${activeCard === 'stats' ? 'opacity-100' : 'opacity-0'}`} 
-                />
-                <div className={`absolute inset-0 bg-gradient-to-r from-blue-500/10 to-blue-600/10 
-                  transition-opacity duration-300
-                  ${activeCard === 'stats' ? 'opacity-100' : 'opacity-0'}`} 
-                />
-                
-                {/* Icon and Text Container */}
-                <div className="relative flex items-center gap-2">
-                  {/* Animated Icon */}
-                  <div className={`w-4 h-4 rounded flex items-center justify-center
-                    transition-all duration-300 transform
-                    ${activeCard === 'stats' 
-                      ? 'scale-110 text-blue-400' 
-                      : 'text-white/40 group-hover:text-white/60'}`}
-                  >
-                    <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" 
-                    />
-                  </svg>
-                </div>
-
-                {/* Text with Glow Effect */}
-                <span className={`relative transition-all duration-300
-                  ${activeCard === 'stats' 
-                    ? 'after:content-[""] after:absolute after:inset-0 after:bg-blue-400/20 after:blur-lg after:opacity-75'
-                    : ''}`}
-                >
-                  Analytics
-                </span>
-
-                {/* Active Indicator Dot */}
-                <div className={`absolute -right-1 -top-1 w-2 h-2 rounded-full 
-                  transition-all duration-300 transform
-                  ${activeCard === 'stats'
-                    ? 'bg-blue-400 scale-100 opacity-100'
-                    : 'scale-0 opacity-0'}`}
-                />
-              </div>
-            </button>
-
-            {/* Activity Button */}
-            <button
-              onClick={() => setActiveCard('activity')}
-              className={`group relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium 
-                transition-all duration-300 overflow-hidden
-                ${activeCard === 'activity'
-                  ? 'bg-gradient-to-r from-green-500/20 to-green-600/20 text-green-400 shadow-lg shadow-green-500/20'
-                  : 'bg-white/5 text-white/40 hover:text-white/80 hover:bg-white/10'
-                }`}
-            >
-              {/* Background Effects */}
-              <div className={`absolute inset-0 bg-grid-white/[0.02] bg-[length:8px_8px] 
-                transition-opacity duration-300
-                ${activeCard === 'activity' ? 'opacity-100' : 'opacity-0'}`} 
-              />
-              <div className={`absolute inset-0 bg-gradient-to-r from-green-500/10 to-green-600/10 
-                transition-opacity duration-300
-                ${activeCard === 'activity' ? 'opacity-100' : 'opacity-0'}`} 
-              />
-              
-              {/* Icon and Text Container */}
-              <div className="relative flex items-center gap-2">
-                {/* Animated Icon */}
-                <div className={`w-4 h-4 rounded flex items-center justify-center
-                  transition-all duration-300 transform
-                  ${activeCard === 'activity' 
-                    ? 'scale-110 text-green-400' 
-                    : 'text-white/40 group-hover:text-white/60'}`}
-                >
-                  <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" 
-                    />
-                  </svg>
-                </div>
-
-                {/* Text with Glow Effect */}
-                <span className={`relative transition-all duration-300
-                  ${activeCard === 'activity' 
-                    ? 'after:content-[""] after:absolute after:inset-0 after:bg-green-400/20 after:blur-lg after:opacity-75'
-                    : ''}`}
-                >
-                  Activity
-                </span>
-
-                {/* Active Indicator Dot */}
-                <div className={`absolute -right-1 -top-1 w-2 h-2 rounded-full 
-                  transition-all duration-300 transform
-                  ${activeCard === 'activity'
-                    ? 'bg-green-400 scale-100 opacity-100'
-                    : 'scale-0 opacity-0'}`}
-                />
-              </div>
-            </button>
-
-            {/* Community Button */}
-            <button
-              onClick={() => setActiveCard('community')}
-              className={`group relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium 
-                transition-all duration-300 overflow-hidden
-                ${activeCard === 'community'
-                  ? 'bg-gradient-to-r from-purple-500/20 to-purple-600/20 text-purple-400 shadow-lg shadow-purple-500/20'
-                  : 'bg-white/5 text-white/40 hover:text-white/80 hover:bg-white/10'
-                }`}
-            >
-              {/* Background Effects */}
-              <div className={`absolute inset-0 bg-grid-white/[0.02] bg-[length:8px_8px] 
-                transition-opacity duration-300
-                ${activeCard === 'community' ? 'opacity-100' : 'opacity-0'}`} 
-              />
-              <div className={`absolute inset-0 bg-gradient-to-r from-purple-500/10 to-purple-600/10 
-                transition-opacity duration-300
-                ${activeCard === 'community' ? 'opacity-100' : 'opacity-0'}`} 
-              />
-              
-              {/* Icon and Text Container */}
-              <div className="relative flex items-center gap-2">
-                {/* Animated Icon */}
-                <div className={`w-4 h-4 rounded flex items-center justify-center
-                  transition-all duration-300 transform
-                  ${activeCard === 'community' 
-                    ? 'scale-110 text-purple-400' 
-                    : 'text-white/40 group-hover:text-white/60'}`}
-                >
-                  <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" 
-                    />
-                  </svg>
-                </div>
-
-                {/* Text with Glow Effect */}
-                <span className={`relative transition-all duration-300
-                  ${activeCard === 'community' 
-                    ? 'after:content-[""] after:absolute after:inset-0 after:bg-purple-400/20 after:blur-lg after:opacity-75'
-                    : ''}`}
-                >
-                  Community
-                </span>
-
-                {/* Active Indicator Dot */}
-                <div className={`absolute -right-1 -top-1 w-2 h-2 rounded-full 
-                  transition-all duration-300 transform
-                  ${activeCard === 'community'
-                    ? 'bg-purple-400 scale-100 opacity-100'
-                    : 'scale-0 opacity-0'}`}
-                />
-              </div>
-            </button>
-          </div>
+           
 
             {/* Card Content */}
         
           {/* Card Content */}
-          <div className="space-y-6">
-            {activeCard === 'stats' && (
-              <>
-                {/* Staking Details */}
-                <div className="relative">
-                  <div className="grid grid-cols-2 gap-3">
-                  {/* Total Deposited */}
-                  <StatsCard
-                    title="Nova Power"
-                    value={`${user?.balance?.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) ?? 0} TON`}
-                    subValue={`≈ $${((user?.balance ?? 0) * tonPrice).toFixed(2)}`}
-                    icon={<FaCoins className="w-4 h-4 text-blue-300" />}
-                    bgColor="bg-blue-500/20"
-                  />
-
-                  {/* Total Withdrawn */}
-                  <StatsCard
-                    title="Claimable"
-                    value={`${user?.total_withdrawn?.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) ?? 0} TON`}
-                    subValue={`≈ $${((user?.total_withdrawn ?? 0) * tonPrice).toFixed(2)}`}
-                    icon={<svg className="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>}
-                    bgColor="bg-green-500/20"
-                  />
-
-                  {/* Total Earned */}
-                  <StatsCard
-                    title="Total Payout"
-                    value={`${(user?.payout_balance || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} TON`}
-                    subValue={`≈ $${((user?.payout_balance || 0) * (tonPrice || 0)).toFixed(2)}`}
-                    icon={<svg className="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>}
-                    bgColor="bg-yellow-500/20"
-                  />
-
-                  {/* Reputation Points */}
-                  <StatsCard
-                    title="Nova Token"
-                    value={`${Number(user?.total_sbt ?? 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} NOVA`}
-                    subValue={
-                      <div className="flex items-center gap-1.5">
-                        <div className={`w-3.5 h-3.5 rounded-full flex items-center justify-center 
-                          ${getLevelIconColor(user?.total_sbt ?? 0)}`}>
-                          {getLevelIcon(user?.total_sbt ?? 0)}
-                        </div>
-                        <span>{calculatePlayerLevel(user?.total_sbt ?? 0)}</span>
-                      </div>
-                    }
-                    icon={<svg className="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>}
-                    bgColor="bg-purple-500/20"
-                  />
-
-  <StatsCard
-title="Wallet Address"
-value={userFriendlyAddress || 'Not connected'}
-subValue="" // Add this line to provide the required prop
-icon={<FaWallet />}
-bgColor="bg-purple-500/20"
-className="hidden" // Add this line
-                />
-              </div>
-                </div>
-              </>
-            )}
-
-            {activeCard === 'activity' && renderActivityCard()}
-
-            {activeCard === 'community' && (
-              <div className="space-y-4">
-                {/* Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 relative">
-                      <div className="absolute inset-0 bg-purple-500/20 rounded-lg rotate-45 animate-pulse" />
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                          </svg>
-                      </div>
-                    </div>
-                    <div className="pixel-corners bg-[#2a2f4c] px-3 py-1">
-                      <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Community Updates</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Updates List */}
-                <div className="space-y-4">
-                  {[
-                    {
-                      title: "Nova Staking Launch 🚀",
-                      date: "March 2024",
-                      description: "Experience the future of staking with enhanced rewards and community features.",
-                      status: "Live"
-                    },
-                    {
-                      title: "Community Rewards Program",
-                      date: "April 10 2025",
-                      description: "Earn extra rewards for active participation and community engagement.",
-                      status: "Live"
-                    },
-                    {
-                      title: "Nova Token Integration",
-                      date: "In Development",
-                      description: "New utility features and governance capabilities coming to NOVA token holders.",
-                      status: "Development"
-                    }
-                  ].map((update, index) => (
-                    <div key={index} className="relative p-4 rounded-lg bg-black/30 border border-purple-500/20 backdrop-blur-sm">
-                      <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-purple-400/50" />
-                      <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-purple-400/50" />
-                      <div className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-purple-400/50" />
-                      <div className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-purple-400/50" />
-                      
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="text-lg font-medium text-white">{update.title}</h3>
-                        <span className={`pixel-corners px-2 py-0.5 text-xs font-medium
-                          ${update.status === 'Live' ? 'bg-green-500/20 text-green-400' :
-                            update.status === 'Upcoming' ? 'bg-blue-500/20 text-blue-400' :
-                            'bg-purple-500/20 text-purple-400'}`}>
-                          {update.status}
-                        </span>
-                      </div>
-                      
-                      <p className="text-sm text-white/60 mb-2">{update.description}</p>
-                      
-                      <div className="flex items-center gap-2 text-xs text-white/40">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        {update.date}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+         
           </div>
         )}
 
@@ -3468,6 +2989,57 @@ className="hidden" // Add this line
                   </div>
         )}
 
+        {currentTab === 'activity' && (
+          <div className="flex-1 p-4 sm:p-6 overflow-y-auto">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/20 blur-3xl" />
+            <div className="relative max-w-lg mx-auto space-y-3">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 relative">
+                    <div className="absolute inset-0 bg-blue-500/20 rounded-lg rotate-45 animate-pulse" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="pixel-corners bg-[#2a2f4c] px-3 py-1">
+                    <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Recent Activity</span>
+                  </div>
+                </div>
+              </div>
+
+              {isLoadingActivities ? (
+                <div className="flex items-center justify-center py-8">
+                  <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-blue-500"></div>
+                </div>
+              ) : activities.length > 0 ? (
+                <div className="space-y-2">
+                  {activities.map((activity) => (
+                    <div key={activity.id} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg border border-white/10">
+                      <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
+                        <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                      </div>
+                      <div className="flex-1">
+                        <div className="text-sm text-white capitalize">{activity.type.replace(/_/g, ' ')}</div>
+                        <div className="text-xs text-white/40">{new Date(activity.created_at).toLocaleString()}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-medium text-white">{activity.amount?.toFixed ? activity.amount.toFixed(6) : activity.amount} {activity.type === 'nova_reward' ? 'NOVA' : 'TON'}</div>
+                        <div className="text-xs text-white/40">{activity.status}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 text-white/40">No recent activity</div>
+              )}
+            </div>
+          </div>
+        )}
+
                   </div>
 
       {/* NFT Minter Modal */}
@@ -3710,6 +3282,19 @@ className="hidden" // Add this line
         payoutWallet={user?.payout_wallet || null}
         onSetPayoutWallet={handleSetPayoutWallet}
       />
+
+      {/* Withdraw Modal */}
+      <WithdrawModal
+        isOpen={showWithdrawalModal}
+        onClose={() => setShowWithdrawalModal(false)}
+        totalWithdrawnTon={Number(user?.total_withdrawn ?? 0)}
+        onSuccess={() => {
+          showSnackbar({
+            message: 'Withdrawal Request Submitted!',
+            description: 'Your withdrawal request has been submitted and will be processed by the admin team.'
+          });
+        }}
+      />
       
 
       {/* Offline Rewards Modal */}
@@ -3812,55 +3397,55 @@ className="hidden" // Add this line
   );
 };
 
-  // Update the ReStakeCountdown component
-  const ReStakeCountdown: FC<{ depositDate: Date }> = ({ depositDate }) => {
-    const [timeLeft, setTimeLeft] = useState<string>('');
-    const [isLocked, setIsLocked] = useState(true);
+  // // Update the ReStakeCountdown component
+  // const ReStakeCountdown: FC<{ depositDate: Date }> = ({ depositDate }) => {
+  //   const [timeLeft, setTimeLeft] = useState<string>('');
+  //   const [isLocked, setIsLocked] = useState(true);
 
-    useEffect(() => {
-      const calculateTimeLeft = () => {
-        const now = Date.now();
-        const startTime = depositDate.getTime();
-        const endTime = startTime + LOCK_PERIOD_MS;
-        const remaining = endTime - now;
+  //   useEffect(() => {
+  //     const calculateTimeLeft = () => {
+  //       const now = Date.now();
+  //       const startTime = depositDate.getTime();
+  //       const endTime = startTime + LOCK_PERIOD_MS;
+  //       const remaining = endTime - now;
 
-        if (remaining <= 0) {
-          setIsLocked(false);
-          setTimeLeft('Unlocked');
-          return;
-        }
+  //       if (remaining <= 0) {
+  //         setIsLocked(false);
+  //         setTimeLeft('Unlocked');
+  //         return;
+  //       }
 
-        // Calculate remaining time
-        const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+  //       // Calculate remaining time
+  //       const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+  //       const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  //       const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
 
-        setTimeLeft(`${days}d ${hours}h ${minutes}m`);
-        setIsLocked(true);
-      };
+  //       setTimeLeft(`${days}d ${hours}h ${minutes}m`);
+  //       setIsLocked(true);
+  //     };
 
-      calculateTimeLeft();
-      const interval = setInterval(calculateTimeLeft, 60000); // Update every minute
+  //     calculateTimeLeft();
+  //     const interval = setInterval(calculateTimeLeft, 60000); // Update every minute
 
-      return () => clearInterval(interval);
-    }, [depositDate]);
+  //     return () => clearInterval(interval);
+  //   }, [depositDate]);
 
-    return (
-      <div className="flex items-center gap-2">
-        <div className={`w-2 h-2 rounded-full ${isLocked ? 'bg-red-500' : 'bg-green-500'} animate-pulse`} />
-        <span className="text-xs">
-          {isLocked ? (
-            <>
-              <span className="text-white/60">Locked for: </span>
-              <span className="text-white/80 font-medium">{timeLeft}</span>
-            </>
-          ) : (
-            <span className="text-green-400">Ready for withdrawal</span>
-          )}
-        </span>
-      </div>
-    );
-  };
+  //   return (
+  //     <div className="flex items-center gap-2">
+  //       <div className={`w-2 h-2 rounded-full ${isLocked ? 'bg-red-500' : 'bg-green-500'} animate-pulse`} />
+  //       <span className="text-xs">
+  //         {isLocked ? (
+  //           <>
+  //             <span className="text-white/60">Locked for: </span>
+  //             <span className="text-white/80 font-medium">{timeLeft}</span>
+  //           </>
+  //         ) : (
+  //           <span className="text-green-400">Ready for withdrawal</span>
+  //         )}
+  //       </span>
+  //     </div>
+  //   );
+  // };
 
 const calculateTotalEarnings = (amount: number): number => {
   let totalEarnings = 0;
@@ -3880,38 +3465,38 @@ const calculateTotalEarnings = (amount: number): number => {
   return totalEarnings;
 };
 
-const getActivityDescription = (activity: Activity): string => {
-  switch (activity.type) {
-    case 'deposit':
-      return `Initial deposit of ${activity.amount.toFixed(9)} TON`;
-    case 'top_up':
-      return `Added ${activity.amount.toFixed(9)} TON to stake`;
-    case 'withdrawal':
-      return `Withdrew ${activity.amount.toFixed(9)} TON`;
-    case 'stake':
-      return `Staked ${activity.amount.toFixed(9)} TON`;
-    case 'redeposit':
-      return `Redeposited ${activity.amount.toFixed(9)} TON`;
-    case 'nova_reward':
-      return `Received ${activity.amount.toFixed(9)} NOVA tokens`;
-    case 'nova_income':
-      return `Earned ${activity.amount.toFixed(9)} TON`;
-    case 'offline_reward':
-      return `Collected ${activity.amount.toFixed(9)} TON offline earnings`;
-    case 'earnings_update':
-      return `Earnings updated: +${activity.amount.toFixed(9)} TON`;
-    case 'claim':
-      return `Claimed ${activity.amount.toFixed(9)} TON`;
-    case 'transfer':
-      return `Transferred ${activity.amount.toFixed(9)} TON`;
-    case 'reward':
-      return `Received ${activity.amount.toFixed(9)} TON reward`;
-    case 'bonus':
-      return `Received ${activity.amount.toFixed(9)} TON bonus`;
-    default:
-      return `${activity.type}: ${activity.amount.toFixed(9)} TON`;
-  }
-};
+// const getActivityDescription = (activity: Activity): string => {
+//   switch (activity.type) {
+//     case 'deposit':
+//       return `Initial deposit of ${activity.amount.toFixed(9)} TON`;
+//     case 'top_up':
+//       return `Added ${activity.amount.toFixed(9)} TON to stake`;
+//     case 'withdrawal':
+//       return `Withdrew ${activity.amount.toFixed(9)} TON`;
+//     case 'stake':
+//       return `Staked ${activity.amount.toFixed(9)} TON`;
+//     case 'redeposit':
+//       return `Redeposited ${activity.amount.toFixed(9)} TON`;
+//     case 'nova_reward':
+//       return `Received ${activity.amount.toFixed(9)} NOVA tokens`;
+//     case 'nova_income':
+//       return `Earned ${activity.amount.toFixed(9)} TON`;
+//     case 'offline_reward':
+//       return `Collected ${activity.amount.toFixed(9)} TON offline earnings`;
+//     case 'earnings_update':
+//       return `Earnings updated: +${activity.amount.toFixed(9)} TON`;
+//     case 'claim':
+//       return `Claimed ${activity.amount.toFixed(9)} TON`;
+//     case 'transfer':
+//       return `Transferred ${activity.amount.toFixed(9)} TON`;
+//     case 'reward':
+//       return `Received ${activity.amount.toFixed(9)} TON reward`;
+//     case 'bonus':
+//       return `Received ${activity.amount.toFixed(9)} TON bonus`;
+//     default:
+//       return `${activity.type}: ${activity.amount.toFixed(9)} TON`;
+//   }
+// };
 
 const SYNC_INTERVAL = 60000; // Sync every minute
 
@@ -3989,95 +3574,95 @@ const calculatePlayerLevel = (novaBalance: number): string => {
   return levelName;
 };
 
-// Function to get the appropriate level icon based on NOVA balance
-const getLevelIcon = (novaBalance: number): JSX.Element => {
-  // Determine which icon to show based on level
-  if (novaBalance >= 10000000) {
-    // Immortal - Crown
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-0.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477 6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clipRule="evenodd" />
-      </svg>
-    );
-  } else if (novaBalance >= 5000000) {
-    // Legend - Star
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-      </svg>
-    );
-  } else if (novaBalance >= 1000000) {
-    // Grandmaster - Shield
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-      </svg>
-    );
-  } else if (novaBalance >= 500000) {
-    // Master - Medal
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-      </svg>
-    );
-  } else if (novaBalance >= 100000) {
-    // Diamond - Diamond
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-      </svg>
-    );
-  } else if (novaBalance >= 50000) {
-    // Platinum - Lightning
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
-      </svg>
-    );
-  } else if (novaBalance >= 10000) {
-    // Gold - Sun
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
-      </svg>
-    );
-  } else if (novaBalance >= 1000) {
-    // Silver - Moon
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-      </svg>
-    );
-  } else {
-    // Bronze - Circle
-    return (
-      <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-      </svg>
-    );
-  }
-};
+// // Function to get the appropriate level icon based on NOVA balance
+// const getLevelIcon = (novaBalance: number): JSX.Element => {
+//   // Determine which icon to show based on level
+//   if (novaBalance >= 10000000) {
+//     // Immortal - Crown
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-0.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477 6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 5000000) {
+//     // Legend - Star
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 1000000) {
+//     // Grandmaster - Shield
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 500000) {
+//     // Master - Medal
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 100000) {
+//     // Diamond - Diamond
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 50000) {
+//     // Platinum - Lightning
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 10000) {
+//     // Gold - Sun
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   } else if (novaBalance >= 1000) {
+//     // Silver - Moon
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+//       </svg>
+//     );
+//   } else {
+//     // Bronze - Circle
+//     return (
+//       <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+//         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+//       </svg>
+//     );
+//   }
+// };
 
-// Function to get the appropriate background color for the level icon
-const getLevelIconColor = (novaBalance: number): string => {
-  if (novaBalance >= 10000000) {
-    return "bg-gradient-to-br from-purple-600 to-pink-600"; // Immortal
-  } else if (novaBalance >= 5000000) {
-    return "bg-gradient-to-br from-purple-500 to-blue-500"; // Legend
-  } else if (novaBalance >= 1000000) {
-    return "bg-gradient-to-br from-red-500 to-purple-500"; // Grandmaster
-  } else if (novaBalance >= 500000) {
-    return "bg-gradient-to-br from-red-500 to-orange-500"; // Master
-  } else if (novaBalance >= 100000) {
-    return "bg-blue-500"; // Diamond
-  } else if (novaBalance >= 50000) {
-    return "bg-cyan-500"; // Platinum
-  } else if (novaBalance >= 10000) {
-    return "bg-yellow-500"; // Gold
-  } else if (novaBalance >= 1000) {
-    return "bg-gray-400"; // Silver
-  } else {
-    return "bg-amber-700"; // Bronze
-  }
-};
+// // Function to get the appropriate background color for the level icon
+// const getLevelIconColor = (novaBalance: number): string => {
+//   if (novaBalance >= 10000000) {
+//     return "bg-gradient-to-br from-purple-600 to-pink-600"; // Immortal
+//   } else if (novaBalance >= 5000000) {
+//     return "bg-gradient-to-br from-purple-500 to-blue-500"; // Legend
+//   } else if (novaBalance >= 1000000) {
+//     return "bg-gradient-to-br from-red-500 to-purple-500"; // Grandmaster
+//   } else if (novaBalance >= 500000) {
+//     return "bg-gradient-to-br from-red-500 to-orange-500"; // Master
+//   } else if (novaBalance >= 100000) {
+//     return "bg-blue-500"; // Diamond
+//   } else if (novaBalance >= 50000) {
+//     return "bg-cyan-500"; // Platinum
+//   } else if (novaBalance >= 10000) {
+//     return "bg-yellow-500"; // Gold
+//   } else if (novaBalance >= 1000) {
+//     return "bg-gray-400"; // Silver
+//   } else {
+//     return "bg-amber-700"; // Bronze
+//   }
+// };
 

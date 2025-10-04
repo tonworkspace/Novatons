@@ -177,7 +177,7 @@ const ReferralSystem = () => {
     if (user?.id) {
       console.log("User ID detected:", user.id);
       console.log("User object:", user);
-      setReferralLink(`https://t.me/stakenova_bot?start=${user.telegram_id}`);
+      setReferralLink(`https://t.me/stakenova_bot?startapp=${user.telegram_id}`);
     } else {
       console.log("No user ID available in first useEffect");
     }

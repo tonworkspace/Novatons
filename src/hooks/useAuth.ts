@@ -140,6 +140,7 @@ export const useAuth = () => {
     try {
       const telegramUser = telegramData.user;
       const telegramId = String(telegramUser.id);
+      const startParamRaw = telegramData.startParam as unknown as string | undefined;
 
       // First attempt to get existing user with better error handling
       const { data: existingUser, error: fetchError } = await supabase
@@ -210,6 +211,69 @@ export const useAuth = () => {
 
         if (!newUser) {
           throw new Error('No user data returned after creation');
+        }
+
+        // Handle referral attribution via Telegram start_param
+        try {
+          const startParam = startParamRaw?.trim();
+          const parsedReferrerTgId = startParam ? parseInt(startParam, 10) : NaN;
+          const isNumericStartParam = !isNaN(parsedReferrerTgId) && parsedReferrerTgId > 0;
+
+          if (isNumericStartParam) {
+            if (String(parsedReferrerTgId) !== telegramId) {
+              // Find referrer by telegram_id
+              const { data: referrerUser, error: referrerFetchError } = await supabase
+                .from('users')
+                .select('id, telegram_id')
+                .eq('telegram_id', String(parsedReferrerTgId))
+                .single();
+
+              if (!referrerFetchError && referrerUser?.id) {
+                // Set referrer on the new user if not already set
+                const { data: updatedNewUser, error: setReferrerError } = await supabase
+                  .from('users')
+                  .update({ referrer_id: referrerUser.id })
+                  .eq('id', newUser.id)
+                  .select('*')
+                  .single();
+
+                if (setReferrerError) {
+                  console.error('Failed to set referrer_id on new user:', setReferrerError);
+                } else {
+                  // Create referral record (idempotent-ish: rely on uniqueness at app logic level)
+                  const { error: insertReferralError } = await supabase
+                    .from('referrals')
+                    .insert([{ referrer_id: referrerUser.id, referred_id: newUser.id, status: 'active' }]);
+
+                  if (insertReferralError) {
+                    console.error('Failed to insert referral row:', insertReferralError);
+                  }
+
+                  // Optionally increase direct_referrals count
+                  const { error: bumpDirectError } = await supabase
+                    .from('users')
+                    .update({ direct_referrals: (referrerUser as any).direct_referrals + 1 })
+                    .eq('id', referrerUser.id);
+                  if (bumpDirectError) {
+                    // Non-fatal; often handled elsewhere via triggers or backend
+                    console.warn('Failed to bump direct_referrals (non-fatal):', bumpDirectError?.message);
+                  }
+
+                  // Replace newUser with updated one including referrer_id
+                  if (updatedNewUser) {
+                    Object.assign(newUser, updatedNewUser);
+                  }
+                }
+              }
+            } else {
+              console.info('Start param equals user telegram id; skipping self-referral.');
+            }
+          } else if (startParam) {
+            // Here you could support non-numeric campaign codes in the future
+            console.info('Non-numeric start_param detected; referral attribution skipped for now:', startParam);
+          }
+        } catch (referralErr) {
+          console.error('Referral attribution via start_param failed:', referralErr);
         }
 
         // Set the newly created user
